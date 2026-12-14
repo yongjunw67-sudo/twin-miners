@@ -38,7 +38,7 @@ function stop(message){
 function leave(){
   if(online())link?.send({type:'bye',from:role,to:other});
   const l=link;link=null;mode='closed';
-  setTimeout(()=>{l?.close();location.replace(location.href.split('#')[0]);location.reload()},170);
+  setTimeout(()=>{l?.close();history.replaceState(null,'',location.href.split('#')[0]);location.reload()},170);
 }
 function offer(){
   show('join');$('heading').textContent='收到挖矿邀请';
@@ -222,5 +222,6 @@ for(let [i,k] of Object.keys(ore).entries()){
 }
 if(/^[0-9a-f]{36}$/.test(code))offer();
 requestAnimationFrame(frame);
+
 
 
