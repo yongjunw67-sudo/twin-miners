@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241833">
+<title>双钩矿场 · 双人联机夺金赛</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%233de6ff' d='M0 6L4 1H12L16 6L8 15Z'/%3E%3Cpath fill='%23fffaed' d='M2 6L5 2H10L7 6Z'/%3E%3C/svg%3E">
+<link rel="preload" href="pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="tools"><button id="sound" title="切换音效">♪</button><button id="help" aria-label="玩法">?</button></div>
+<section id="menu">
+<h1>双钩矿场</h1>
+<div class="sub">双人联机 · 90 秒夺金赛</div>
+<button class="gold big" id="host">创建联机房间</button>
+<div class="row"><button id="local">同屏双人</button><button id="solo">单人练习</button></div>
+</section>
+<div id="hud" hidden>
+<div class="score blue"><span id="left"></span> <b id="a">0</b></div>
+<div id="clock">90</div>
+<div class="score red"><span id="right"></span> <b id="b">0</b></div>
+</div>
+<div id="count"></div>
+<div id="pads" hidden><button class="blue" id="p0"></button><button class="red" id="p1"></button></div>
+<section id="room" class="card" hidden>
+<h2 id="heading"></h2>
+<div id="details"></div>
+<div id="invite" hidden><div id="qr"></div><input id="url" readonly aria-label="邀请链接"><button id="copy">复制邀请链接</button></div>
+<p id="status" role="status"></p>
+<button class="gold" id="start">开始比赛</button>
+<button class="quit">返回首页</button>
+</section>
+<dialog class="card" id="rules"><h2>矿工手册</h2>
+<p>点「创建联机房间」，把邀请链接发给朋友，或请朋友扫码。两人就位后，房主开始比赛。</p>
+<p>看准矿钩的摆动方向，点击屏幕或按空格出钩。抓到东西会自动收回，到手才计分。时间到时分高者获胜。</p>
+<p>同屏模式下，蓝方按 A，红方按 L，触屏可点各自半边。联机时请保持网页在前台。</p>
+<div id="prices"></div>
+<button id="ok" class="gold">知道了</button></dialog>
+<button hidden id="leave" aria-label="离开">退出</button>
+<dialog id="confirm" class="card"><h2>退出本局？</h2><p>联机时，退出会结束双方的比赛。</p><button id="resume" class="gold">继续比赛</button><button class="quit">确认退出</button></dialog>
+<script src="engine.js"></script><script src="world.js"></script>
+<script src="qrcode.js"></script><script src="mqtt.min.js"></script>
+<script src="link.js"></script><script src="main.js"></script>
+</body></html>
